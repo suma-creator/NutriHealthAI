@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nutrition Plan — NutriHealth AI</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="loader-pulse"></div></div>
+
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <div id="topbarContainer"></div>
+
+      <div class="page-body">
+        <h2>Nutrition Recommendation</h2>
+        <p class="text-sm mt-8 mb-16">Get a personalized daily calorie and macronutrient target.</p>
+        <a href="food-tracker.html" class="btn btn-outline btn-sm mb-24">Open Food Tracker →</a>
+
+        <div id="nutritionGrid" class="grid nutrition-grid">
+          <div class="card nutrition-panel">
+            <h3>Nutrition calculator</h3>
+            <p class="text-sm text-muted mb-24">Start with your profile and daily activity to build a complete calorie and macronutrient target.</p>
+            <form id="nutritionForm">
+              <div class="grid grid-2" style="gap:16px;">
+                <div class="form-group">
+                  <label class="form-label" for="nAge">Age</label>
+                  <input class="form-input" type="number" id="nAge" min="10" max="100" required placeholder="e.g. 25" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="nGender">Gender</label>
+                  <select class="form-select" id="nGender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="nWeight">Weight (kg)</label>
+                  <input class="form-input" type="number" id="nWeight" step="0.1" required placeholder="e.g. 65" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="nHeight">Height (cm)</label>
+                  <input class="form-input" type="number" id="nHeight" step="0.1" required placeholder="e.g. 170" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="nActivity">Activity level</label>
+                <select class="form-select" id="nActivity">
+                  <option value="1.2">Sedentary (little to no exercise)</option>
+                  <option value="1.375">Lightly active (1-3 days/week)</option>
+                  <option value="1.55" selected>Moderately active (3-5 days/week)</option>
+                  <option value="1.725">Very active (6-7 days/week)</option>
+                  <option value="1.9">Athlete (twice a day)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="nGoal">Goal</label>
+                <select class="form-select" id="nGoal">
+                  <option value="loss">Weight loss</option>
+                  <option value="maintenance">Maintenance</option>
+                  <option value="gain">Muscle gain</option>
+                </select>
+              </div>
+              <button type="submit" id="nutritionBtn" class="btn btn-primary btn-block">Calculate my plan</button>
+            </form>
+          </div>
+
+          <div class="card nutrition-panel" id="nutritionResult" style="display:none;">
+            <div class="mb-24">
+              <h3>Plan summary</h3>
+              <p class="text-sm text-muted mt-8">Your personalized calorie and macronutrient goals will appear here after calculation.</p>
+            </div>
+
+            <div class="text-center mb-24">
+              <div class="text-sm text-muted">Daily calorie target</div>
+              <div class="stat-value" style="font-size:2.6rem;" id="rCalories">—</div>
+            </div>
+            <div class="grid grid-3 nutrition-summary-grid">
+              <div class="card stat-card" style="padding:18px;text-align:center;">
+                <div class="text-sm text-muted">Protein</div>
+                <div class="mono" style="font-weight:700;" id="rProtein">—</div>
+              </div>
+              <div class="card stat-card" style="padding:18px;text-align:center;">
+                <div class="text-sm text-muted">Carbs</div>
+                <div class="mono" style="font-weight:700;" id="rCarbs">—</div>
+              </div>
+              <div class="card stat-card" style="padding:18px;text-align:center;">
+                <div class="text-sm text-muted">Fat</div>
+                <div class="mono" style="font-weight:700;" id="rFat">—</div>
+              </div>
+            </div>
+            <div class="grid grid-4 nutrition-summary-grid mt-24">
+              <div class="card stat-card" style="padding:18px;text-align:center;">
+                <div class="text-sm text-muted">Remaining calories</div>
+                <div class="mono" style="font-weight:700;" id="rRemainingCalories">—</div>
+              </div>
+              <div class="card stat-card" style="padding:18px;text-align:center;">
+                <div class="text-sm text-muted">Remaining protein</div>
+                <div class="mono" style="font-weight:700;" id="rRemainingProtein">—</div>
+              </div>
+              <div class="card stat-card" style="padding:18px;text-align:center;">
+                <div class="text-sm text-muted">Remaining carbs</div>
+                <div class="mono" style="font-weight:700;" id="rRemainingCarbs">—</div>
+              </div>
+              <div class="card stat-card" style="padding:18px;text-align:center;">
+                <div class="text-sm text-muted">Remaining fat</div>
+                <div class="mono" style="font-weight:700;" id="rRemainingFat">—</div>
+              </div>
+            </div>
+            <a href="diet-plan.html" class="btn btn-outline btn-block mt-24">Generate a matching diet plan →</a>
+            <a href="nutrition-report.html" class="btn btn-primary btn-block mt-16">Open Nutrition Report</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/nutrition.js"></script>
+</body>
+</html>

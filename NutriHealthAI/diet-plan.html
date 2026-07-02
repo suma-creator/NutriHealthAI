@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Diet Plan Generator — NutriHealth AI</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="loader-pulse"></div></div>
+
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <div id="topbarContainer"></div>
+
+      <div class="page-body">
+        <h2>Diet Plan Generator</h2>
+        <p class="text-sm mt-8 mb-24">A full day of meals generated from your goal. Based on your latest nutrition plan when available.</p>
+
+        <div class="card mb-24">
+          <form id="dietForm" class="flex gap-16" style="flex-wrap:wrap;align-items:end;">
+            <div class="form-group" style="flex:1;min-width:200px;margin-bottom:0;">
+              <label class="form-label" for="dGoal">Goal</label>
+              <select class="form-select" id="dGoal">
+                <option value="loss">Weight loss</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="gain">Muscle gain</option>
+              </select>
+            </div>
+            <button type="submit" id="dietBtn" class="btn btn-primary">Generate diet plan</button>
+          </form>
+        </div>
+
+        <div class="grid grid-2" id="dietResult" style="display:none;">
+          <div class="card">
+            <span class="stat-icon icon-amber">🌅</span>
+            <h4 class="mt-16">Breakfast</h4>
+            <p class="text-sm mt-8" id="mealBreakfast"></p>
+          </div>
+          <div class="card">
+            <span class="stat-icon icon-teal">🥗</span>
+            <h4 class="mt-16">Lunch</h4>
+            <p class="text-sm mt-8" id="mealLunch"></p>
+          </div>
+          <div class="card">
+            <span class="stat-icon icon-blue">🍽️</span>
+            <h4 class="mt-16">Dinner</h4>
+            <p class="text-sm mt-8" id="mealDinner"></p>
+          </div>
+          <div class="card">
+            <span class="stat-icon icon-mint">🍎</span>
+            <h4 class="mt-16">Snacks</h4>
+            <p class="text-sm mt-8" id="mealSnacks"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/diet-plan.js"></script>
+</body>
+</html>

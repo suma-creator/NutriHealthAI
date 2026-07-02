@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Chatbot — NutriHealth AI</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="loader-pulse"></div></div>
+
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <div id="topbarContainer"></div>
+
+      <div class="page-body">
+        <h2>AI Chatbot</h2>
+        <p class="text-sm mt-8 mb-24">Ask any question about nutrition, exercise, or healthy habits.</p>
+
+        <div class="card" style="padding:24px;">
+          <div id="chatWindow" class="chat-window" style="min-height:320px;overflow:auto;border:1px solid var(--color-border);border-radius:16px;padding:16px;background:var(--bg-surface);">
+            <div class="text-sm text-muted">Start by asking a question, for example: "What should I eat after a workout?"</div>
+          </div>
+          <div class="mt-20">
+            <div class="text-sm text-muted mb-12">Try one of these questions:</div>
+            <div class="suggestion-list" style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="btn btn-outline btn-sm quick-question">What should I eat after a workout?</button>
+              <button type="button" class="btn btn-outline btn-sm quick-question">How much water should I drink today?</button>
+              <button type="button" class="btn btn-outline btn-sm quick-question">How can I improve my sleep quality?</button>
+              <button type="button" class="btn btn-outline btn-sm quick-question">Can you suggest a healthy breakfast?</button>
+              <button type="button" class="btn btn-outline btn-sm quick-question">What is a good meal plan for weight loss?</button>
+              <button type="button" class="btn btn-outline btn-sm quick-question">How do I reduce stress with daily habits?</button>
+            </div>
+          </div>
+          <form id="chatForm" class="mt-24" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+            <input class="form-input" id="chatInput" type="text" placeholder="Type your question..." style="flex:1;min-width:220px;" required />
+            <button class="btn btn-primary" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

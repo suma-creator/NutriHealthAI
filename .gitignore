@@ -1,0 +1,19 @@
+# Node
+node_modules/
+
+# Env
+.env
+
+# Editor
+.vscode/
+.DS_Store
+
+# Python
+__pycache__/
+
+# Archives
+*.zip
+
+# Logs
+npm-debug.log*
+yarn-debug.log*

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — NutriHealth AI</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-page">
+  <div id="pageLoader" class="page-loader"><div class="loader-pulse"></div></div>
+
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <div id="topbarContainer"></div>
+
+      <div class="page-body">
+        <div class="flex-between mb-24" style="flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2>Welcome back, <span class="js-user-name gradient-text">...</span> 👋</h2>
+            <p class="text-sm mt-8">Here's your health snapshot for today.</p>
+          </div>
+          <a href="bmi.html" class="btn btn-primary">+ Log a new reading</a>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="grid grid-4 mb-24">
+          <div class="stat-card">
+            <span class="stat-icon icon-teal">⚖️</span>
+            <div class="stat-value" id="statBmi">—</div>
+            <div class="stat-label">BMI · <span id="statBmiCategory">no data yet</span></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon icon-blue">💧</span>
+            <div class="stat-value" id="statWater">—</div>
+            <div class="stat-label">Water intake today</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon icon-mint">😴</span>
+            <div class="stat-value" id="statSleep">—</div>
+            <div class="stat-label">Last night's sleep</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon icon-coral">⏰</span>
+            <div class="stat-value" id="statReminders">—</div>
+            <div class="stat-label">Upcoming reminders</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 mb-24" style="grid-template-columns:1.3fr 1fr;">
+          <!-- Recent symptom history -->
+          <div class="card">
+            <div class="flex-between mb-16">
+              <h4>Recent symptom checks</h4>
+              <a href="symptoms.html" class="text-sm gradient-text" style="font-weight:600;">Open checker →</a>
+            </div>
+            <div id="symptomHistory" class="flex-col gap-12">
+              <p class="text-sm text-muted">Loading...</p>
+            </div>
+          </div>
+
+          <!-- Upcoming medicine reminders -->
+          <div class="card">
+            <div class="flex-between mb-16">
+              <h4>Medicine reminders</h4>
+              <a href="medicine.html" class="text-sm gradient-text" style="font-weight:600;">Manage →</a>
+            </div>
+            <div id="reminderList" class="flex-col gap-12">
+              <p class="text-sm text-muted">Loading...</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

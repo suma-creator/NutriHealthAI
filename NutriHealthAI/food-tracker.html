@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Food Tracker — NutriHealth AI</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="loader-pulse"></div></div>
+
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <div id="topbarContainer"></div>
+
+      <div class="page-body">
+        <h2>Food Tracker</h2>
+        <p class="text-sm mt-8 mb-24">Log meals, journal daily intake, and review nutrient totals in one dedicated feature.</p>
+
+        <div class="grid grid-2" style="grid-template-columns:1fr 1.1fr; align-items:start; gap:24px;">
+          <div class="card">
+            <h4>Food diary</h4>
+            <p class="text-sm text-muted mb-16">Add breakfast, lunch, dinner, and snack entries to track calories and macros.</p>
+
+            <form id="foodLogForm" class="grid grid-2" style="gap:16px; align-items:end;">
+              <div class="form-group">
+                <label class="form-label" for="foodMeal">Meal</label>
+                <select class="form-select" id="foodMeal">
+                  <option value="breakfast">Breakfast</option>
+                  <option value="lunch">Lunch</option>
+                  <option value="dinner">Dinner</option>
+                  <option value="snack">Snack</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="foodName">Food item</label>
+                <input class="form-input" type="text" id="foodName" placeholder="e.g. Chicken salad" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="foodCalories">Calories</label>
+                <input class="form-input" type="number" id="foodCalories" min="0" step="1" placeholder="kcal" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="foodProtein">Protein</label>
+                <input class="form-input" type="number" id="foodProtein" min="0" step="0.1" placeholder="g" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="foodCarbs">Carbs</label>
+                <input class="form-input" type="number" id="foodCarbs" min="0" step="0.1" placeholder="g" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="foodFat">Fat</label>
+                <input class="form-input" type="number" id="foodFat" min="0" step="0.1" placeholder="g" required />
+              </div>
+              <div class="form-group" style="grid-column: span 2;">
+                <button class="btn btn-primary btn-block" type="submit">Add food entry</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h4>Today’s food journal</h4>
+            <p class="text-sm text-muted mb-20">Review the meals you’ve logged and keep an eye on totals.</p>
+
+            <div id="foodLogList" class="food-log-list"></div>
+
+            <div class="grid grid-4 mt-24" style="gap:12px;">
+              <div class="card" style="padding:16px;text-align:center;">
+                <div class="text-sm text-muted">Total calories</div>
+                <div class="mono" style="font-weight:700;" id="totalCalories">0 kcal</div>
+              </div>
+              <div class="card" style="padding:16px;text-align:center;">
+                <div class="text-sm text-muted">Total protein</div>
+                <div class="mono" style="font-weight:700;" id="totalProtein">0 g</div>
+              </div>
+              <div class="card" style="padding:16px;text-align:center;">
+                <div class="text-sm text-muted">Total carbs</div>
+                <div class="mono" style="font-weight:700;" id="totalCarbs">0 g</div>
+              </div>
+              <div class="card" style="padding:16px;text-align:center;">
+                <div class="text-sm text-muted">Total fat</div>
+                <div class="mono" style="font-weight:700;" id="totalFat">0 g</div>
+              </div>
+            </div>
+
+            <button id="clearFoodLog" class="btn btn-outline btn-block mt-24">Clear food log</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/food-tracker.js"></script>
+  <script>renderShell('food-tracker.html');</script>
+</body>
+</html>

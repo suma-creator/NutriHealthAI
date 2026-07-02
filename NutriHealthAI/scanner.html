@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Food Scanner — NutriHealth AI</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="loader-pulse"></div></div>
+
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <div id="topbarContainer"></div>
+
+      <div class="page-body">
+        <h2>Food Scanner</h2>
+        <p class="text-sm mt-8 mb-24">Type a food item or choose one of the sample foods below to see an instant nutrition summary.</p>
+
+        <div id="scannerGrid" class="grid grid-single" style="gap:24px; align-items:start;">
+          <div class="card">
+            <form id="scannerForm">
+              <div class="form-group">
+                <label class="form-label" for="foodInput">Food name</label>
+                <input class="form-input" type="text" id="foodInput" required placeholder="e.g. apple, banana, salad" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="scanBtn">Scan food</button>
+            </form>
+
+            <div class="mt-24">
+              <div class="text-sm text-muted">Try one of these:</div>
+              <div class="chips mt-12" style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="chip" data-food="apple">Apple</button>
+                <button type="button" class="chip" data-food="banana">Banana</button>
+                <button type="button" class="chip" data-food="salad">Salad</button>
+                <button type="button" class="chip" data-food="chicken">Chicken breast</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="scannerResult" style="display:none;">
+            <div class="text-center">
+              <span class="stat-icon icon-mint" style="margin:0 auto;">📊</span>
+              <div class="stat-value mt-16" id="foodName">Food</div>
+            </div>
+            <div class="grid grid-2 mt-24" style="gap:12px;">
+              <div class="card" style="padding:16px;text-align:center;">
+                <div class="text-sm text-muted">Calories</div>
+                <div id="calories" class="mono" style="font-weight:700;">—</div>
+              </div>
+              <div class="card" style="padding:16px;text-align:center;">
+                <div class="text-sm text-muted">Protein</div>
+                <div id="protein" class="mono" style="font-weight:700;">—</div>
+              </div>
+              <div class="card" style="padding:16px;text-align:center;">
+                <div class="text-sm text-muted">Carbs</div>
+                <div id="carbs" class="mono" style="font-weight:700;">—</div>
+              </div>
+              <div class="card" style="padding:16px;text-align:center;">
+                <div class="text-sm text-muted">Fat</div>
+                <div id="fat" class="mono" style="font-weight:700;">—</div>
+              </div>
+            </div>
+            <p class="text-sm mt-24 text-muted" id="foodNote">This demo uses sample nutrition data. Connect a real food database later for live tracking.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/scanner.js"></script>
+</body>
+</html>

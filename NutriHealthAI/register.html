@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create Account — NutriHealth AI</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="auth-page">
+    <div class="auth-visual">
+      <span class="eyebrow" style="background:rgba(255,255,255,0.18);color:#fff;">Free forever</span>
+      <h2 class="mt-24">12 health tools. One account. Zero cost.</h2>
+      <p class="mt-16">BMI tracking, nutrition plans, symptom checks, sleep insights, and an AI health chatbot — all in one place.</p>
+
+      <div class="grid gap-12 mt-32">
+        <div class="flex gap-12"><span>✅</span><span>Personalized diet & exercise plans</span></div>
+        <div class="flex gap-12"><span>✅</span><span>Daily water & sleep tracking</span></div>
+        <div class="flex gap-12"><span>✅</span><span>Private, encrypted health data</span></div>
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <a href="index.html" class="brand mb-32" style="display:inline-flex;">
+          <span class="brand-mark">✚</span> NutriHealth <span class="gradient-text">AI</span>
+        </a>
+
+        <h2>Create your account</h2>
+        <p class="mt-8">Already have one? <a href="login.html" class="gradient-text" style="font-weight:600;">Log in</a></p>
+
+        <form id="registerForm" class="mt-32" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label class="form-label" for="name">Full name</label>
+            <input class="form-input" type="text" id="name" required placeholder="Jane Doe" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email address</label>
+            <input class="form-input" type="email" id="email" required placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div style="position:relative;">
+              <input class="form-input" type="password" id="password" required minlength="6" placeholder="At least 6 characters" />
+              <button type="button" class="password-toggle" data-target="password">Show</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="confirmPassword">Confirm password</label>
+            <div style="position:relative;">
+              <input class="form-input" type="password" id="confirmPassword" required minlength="6" placeholder="Re-enter password" />
+              <button type="button" class="password-toggle" data-target="confirmPassword">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="registerBtn" class="btn btn-primary btn-block mt-16">Create account</button>
+        </form>
+
+        <p class="text-sm text-center mt-24 text-muted">
+          By creating an account you agree to our Terms of Service and Privacy Policy.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    redirectIfLoggedIn();
+    document.querySelectorAll(".password-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        const isPassword = input.type === "password";
+        input.type = isPassword ? "text" : "password";
+        btn.textContent = isPassword ? "Hide" : "Show";
+      });
+    });
+  </script>
+</body>
+</html>

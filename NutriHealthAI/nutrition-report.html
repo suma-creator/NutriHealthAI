@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nutrition Report — NutriHealth AI</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="loader-pulse"></div></div>
+
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <div id="topbarContainer"></div>
+
+      <div class="page-body">
+        <div class="nutrition-report-header">
+          <div>
+            <span class="eyebrow">Nutrition report</span>
+            <h1 class="mt-16">Nutrition Report</h1>
+            <p class="text-sm text-muted mt-12">A polished summary of your current nutrition plan, progress, and clinical recommendations.</p>
+          </div>
+
+          <div class="report-meta">
+            <div class="text-sm text-muted">Prepared by <strong>NutriHealth AI Nutritionist</strong></div>
+            <a href="nutrition.html" class="btn btn-outline btn-sm mt-16">Back to Nutrition Calculator</a>
+          </div>
+        </div>
+
+        <div class="nutrition-report-banner">
+          <div class="report-banner-item">
+            <div class="text-sm text-muted">Name</div>
+            <strong id="reportUserName">[Enter Name Here]</strong>
+          </div>
+          <div class="report-banner-item">
+            <div class="text-sm text-muted">Age</div>
+            <strong id="reportUserAge">[Enter Age Here]</strong>
+          </div>
+          <div class="report-banner-item">
+            <div class="text-sm text-muted">Date</div>
+            <strong id="reportDate">—</strong>
+          </div>
+        </div>
+
+        <div class="nutrition-report-card">
+          <div class="report-section-header">
+            <h4>Nutrition Plan Overview</h4>
+            <p class="text-sm text-muted">Latest plan saved on <strong id="planSavedDate">—</strong></p>
+          </div>
+
+          <div class="report-summary-grid mt-20">
+            <div class="report-metric">
+              <div class="metric-label">Daily calorie target</div>
+              <div class="metric-value" id="reportCalories">—</div>
+            </div>
+            <div class="report-metric">
+              <div class="metric-label">Plan progress</div>
+              <div class="metric-value" id="reportProgress">—</div>
+            </div>
+            <div class="report-metric">
+              <div class="metric-label">Protein target</div>
+              <div class="metric-value" id="reportProtein">—</div>
+            </div>
+            <div class="report-metric">
+              <div class="metric-label">Carbs target</div>
+              <div class="metric-value" id="reportCarbs">—</div>
+            </div>
+            <div class="report-metric">
+              <div class="metric-label">Fat target</div>
+              <div class="metric-value" id="reportFat">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card report-panel report-insight-card mt-24">
+          <div class="report-section-header">
+            <h4>Clinical Observations</h4>
+          </div>
+          <div class="text-sm report-message" id="reportMessage">Your macro and calorie status will appear here once you have a plan and food log.</div>
+          <div class="report-details text-sm mt-16" id="reportDetails"></div>
+        </div>
+
+        <div class="report-footer">
+          <a href="nutrition.html" class="report-footer-link">Back to Nutrition Calculator</a>
+          <div class="text-sm text-muted">Prepared by NutriHealth AI Nutritionist</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/nutrition-report.js"></script>
+</body>
+</html>

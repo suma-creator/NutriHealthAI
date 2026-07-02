@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sleep & Stress Tracker — NutriHealth AI</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="loader-pulse"></div></div>
+
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <div id="topbarContainer"></div>
+
+      <div class="page-body">
+        <h2>Sleep & Stress Tracker</h2>
+        <p class="text-sm mt-8 mb-24">Log last night's sleep and today's stress level to get a quality analysis.</p>
+
+        <div id="sleepGrid" class="grid grid-single" style="align-items:start;">
+          <div class="card">
+            <form id="sleepForm">
+              <div class="form-group">
+                <label class="form-label" for="sleepHours">Hours slept</label>
+                <input class="form-input" type="number" id="sleepHours" min="0" max="24" step="0.5" required placeholder="e.g. 7.5" />
+              </div>
+              <div class="form-group">
+                <div class="flex-between">
+                  <label class="form-label" for="stressLevel">Stress level</label>
+                  <span class="mono text-sm" id="stressValue">5</span>
+                </div>
+                <input type="range" id="stressLevel" min="1" max="10" value="5" style="width:100%;" oninput="qs('#stressValue').textContent=this.value" />
+                <div class="flex-between text-sm text-muted mt-8"><span>Calm</span><span>Overwhelmed</span></div>
+              </div>
+              <button type="submit" id="sleepBtn" class="btn btn-primary btn-block">Save entry</button>
+            </form>
+          </div>
+
+          <div class="card" id="sleepResult" style="display:none;">
+            <div class="text-center">
+              <span class="stat-icon icon-teal" id="sleepIcon" style="margin:0 auto;">😴</span>
+              <h3 class="mt-16" id="sleepQuality">—</h3>
+            </div>
+            <p class="text-sm mt-16" id="sleepTip"></p>
+          </div>
+        </div>
+
+        <h4 class="mt-32 mb-16">Recent entries</h4>
+        <div class="card">
+          <div id="sleepHistory" class="flex-col gap-12">
+            <p class="text-sm text-muted">Loading...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/sleep.js"></script>
+</body>
+</html>

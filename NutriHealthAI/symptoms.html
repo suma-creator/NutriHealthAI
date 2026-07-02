@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Symptom Checker — NutriHealth AI</title>
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .symptom-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .symptom-chip { display:flex; align-items:center; gap:8px; padding:12px 14px; border-radius:12px; border:1.5px solid var(--color-border); cursor:pointer; font-size:0.88rem; font-weight:600; transition:border-color .2s, background .2s; }
+  .symptom-chip:has(input:checked) { border-color:var(--color-primary); background:var(--color-primary-light); color:var(--color-primary); }
+  @media (max-width:720px){ .symptom-grid{ grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="loader-pulse"></div></div>
+
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <div id="topbarContainer"></div>
+
+      <div class="page-body">
+        <h2>Symptom Checker</h2>
+        <p class="text-sm mt-8 mb-24">Select what you're feeling. This gives general guidance only — not a diagnosis.</p>
+
+        <div class="card mb-24">
+          <form id="symptomForm">
+            <div class="symptom-grid" id="symptomGrid"></div>
+            <button type="submit" id="symptomBtn" class="btn btn-primary mt-24">Check symptoms</button>
+          </form>
+        </div>
+
+        <div class="card" id="symptomResult" style="display:none;">
+          <h4 class="mb-16">Possible conditions</h4>
+          <div id="conditionsList" class="flex-col gap-12 mb-24"></div>
+          <div id="urgentNotice" style="display:none;" class="card" style="background:#fff0f1;border-color:var(--color-coral);margin-bottom:16px;">
+            <strong style="color:var(--color-coral);">⚠️ Seek medical attention promptly</strong>
+            <p class="text-sm mt-8">Chest pain or shortness of breath can be serious. Please contact a doctor or emergency services.</p>
+          </div>
+          <h4 class="mb-8">Recommendation</h4>
+          <p class="text-sm" id="recommendationText"></p>
+        </div>
+
+        <h4 class="mt-32 mb-16">Past checks</h4>
+        <div class="card">
+          <div id="symptomHistoryList" class="flex-col gap-12">
+            <p class="text-sm text-muted">Loading...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/symptoms.js"></script>
+</body>
+</html>

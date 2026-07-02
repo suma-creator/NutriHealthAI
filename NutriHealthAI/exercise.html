@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Exercise — NutriHealth AI</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="loader-pulse"></div></div>
+
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <div id="topbarContainer"></div>
+
+      <div class="page-body">
+        <h2>Exercise</h2>
+        <p class="text-sm mt-8 mb-24">Choose a workout style and get a short plan you can do anywhere.</p>
+
+        <div id="exerciseGrid" class="grid grid-single" style="gap:24px;align-items:start;">
+          <div class="card">
+            <div class="form-group">
+              <label class="form-label" for="goalSelect">Your fitness goal</label>
+              <select id="goalSelect" class="form-select">
+                <option value="strength">Build strength</option>
+                <option value="cardio">Improve cardio</option>
+                <option value="flexibility">Increase flexibility</option>
+              </select>
+            </div>
+            <button id="exerciseBtn" class="btn btn-primary btn-block">Show plan</button>
+          </div>
+
+          <div class="card" id="exerciseResult" style="display:none;">
+            <h4 id="exerciseTitle">Plan</h4>
+            <div class="text-sm text-muted mt-8" id="exerciseDescription">Select a goal to see a workout.</div>
+            <div class="mt-24" id="exerciseList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/exercise.js"></script>
+</body>
+</html>
